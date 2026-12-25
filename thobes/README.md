@@ -7,19 +7,19 @@ One picture per fabric, same thobe cut and hanger as the rack (461x884, transpar
 | winter_atma.webp | عتمة | rgb(48, 47, 43) | photo |
 | winter_lail.webp | ليل | rgb(33, 33, 31) | photo |
 | winter_imperial.webp | إمبريال | rgb(78, 30, 42) | name: burgundy (photo too dark to read) |
-| winter_ghasaq.webp | غسق | rgb(40, 46, 66) | name: very dark navy |
+| winter_ghasaq.webp | غسق | rgb(20, 26, 42) | product photo, checked 26 Dec |
 | winter_hattan.webp | هتان | rgb(31, 56, 80) | photo |
-| winter_saqee.webp | صقيع | rgb(61, 76, 108) | photo |
-| winter_royal.webp | رويال | rgb(52, 58, 88) | name: navy, striped |
-| winter_rathath.webp | رذاذ | rgb(97, 97, 99) | photo |
-| winter_ghaith.webp | غيث | rgb(93, 92, 88) | photo |
+| winter_saqee.webp | صقيع | rgb(30, 43, 70) | product photo, checked 26 Dec |
+| winter_royal.webp | رويال | rgb(36, 44, 64) | product photo, checked 26 Dec |
+| winter_rathath.webp | رذاذ | rgb(38, 65, 97) | product photo, checked 26 Dec |
+| winter_ghaith.webp | غيث | rgb(101, 101, 101) | product photo, checked 26 Dec |
 | winter_titanium.webp | تيتانيوم | rgb(138, 135, 129) | photo |
 | winter_oudi.webp | عودي | rgb(77, 75, 70) | photo |
-| winter_layali.webp | ليالي الشمال | rgb(79, 69, 60) | photo |
-| winter_nufud.webp | شتاء النفود | rgb(92, 75, 67) | photo (centre of the cloth) |
+| winter_layali.webp | ليالي الشمال | rgb(64, 48, 36) | product photo, checked 26 Dec |
+| winter_nufud.webp | شتاء النفود | rgb(73, 53, 46) | product photo, checked 26 Dec |
 | winter_sukoon.webp | سكون | rgb(145, 131, 116) | photo |
-| winter_dahna.webp | الدهناء | rgb(156, 139, 117) | photo |
-| winter_wahaj.webp | وهج | rgb(177, 165, 139) | photo |
+| winter_dahna.webp | الدهناء | rgb(157, 139, 112) | product photo, checked 26 Dec |
+| winter_wahaj.webp | وهج | rgb(204, 185, 154) | product photo, checked 26 Dec |
 | winter_wasmi.webp | الوسمي | rgb(122, 100, 80) | name: light brown |
 | summer_saqr_white.webp | الصقر أبيض | rgb(215, 215, 212) |  |
 | summer_saqr_cream.webp | الصقر سكري | rgb(220, 217, 206) |  |
@@ -51,3 +51,5 @@ One picture per fabric, same thobe cut and hanger as the rack (461x884, transpar
 | summer_jassar_cream.webp | جسار سكري | rgb(220, 217, 206) |  |
 | summer_salam_white.webp | السلام أبيض | rgb(215, 215, 212) |  |
 | summer_salam_cream.webp | السلام سكري | rgb(220, 217, 206) |  |
+
+Hem, side seams and edges were tidied with tools/fix-hem.py (run it on the pictures of commit 814b40a, not on its own output).
