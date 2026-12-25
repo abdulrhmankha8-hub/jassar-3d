@@ -53,6 +53,17 @@ def run(kind):
     A,_=rd(f'{SRC}/{kind}/winter_dahna.webp');B,_=rd(f'{SRC}/{kind}/winter_atma.webp');same=(np.abs(A-B).sum(-1)<.12)&(G['al']>.5)
     other=cv2.morphologyEx(same.astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11) if not flat else (7,7)))>0
     other=cv2.dilate(other.astype(np.uint8),np.ones((5,5)))>0
+    fillm=np.zeros_like(cloth)
+    if not flat:
+        # the ragged see-through slits between arm and body are closed with the shadow of the cloth
+        lb=B.mean(-1);sat=(B.max(-1)-B.min(-1))/np.maximum(B.max(-1),.02);gap=np.zeros_like(cloth)
+        for y in range(int(.29*h),int(.50*h)):
+            q=np.nonzero(G['al'][y]>.5)[0];i,j=q[0]+30,q[-1]-30;gap[y,i:j]=(G['al'][y,i:j]<.97)|((lb[y,i:j]>.25)&(sat[y,i:j]<.24))
+        n,lab,stt,_=cv2.connectedComponentsWithStats(gap.astype(np.uint8));mn=[G['al'][lab==i].min() if i else 1 for i in range(n)]
+        gap=np.isin(lab,[i for i in range(1,n) if mn[i]<.6 or stt[i,4]>90])      # specks inside the sleeve are cloth, not slits
+        fillm=cv2.dilate(gap.astype(np.uint8),np.ones((7,7)))>0
+        other&=~fillm;cloth=cloth|fillm;G['al']=np.where(fillm,1,G['al']);al=G['al'].copy();near|=fillm;er&=~fillm
+        out=cv2.distanceTransform((G['al']>.5).astype(np.uint8),cv2.DIST_L2,5)
     edge=(out<4.5)&near&~er&~other&(yy[:,None]<ymax+3)
     skirt=(yy[:,None]>a1)
     # alpha: skirt drawn from its own outline, the rest softened where the old cut-out was jagged
@@ -83,11 +94,13 @@ def run(kind):
                 keep[ay+ddy,ax+ddx]=1;SHOE[ay+ddy,ax+ddx]=TR[ay,ax]
         shoes=cv2.GaussianBlur(keep.astype(np.float32),(0,0),.9)
         ktop=np.array([np.nonzero(keep[:,x])[0][0] if keep[:,x].any() else -1 for x in range(w)])
-    files=sorted(glob.glob(f'{SRC}/{kind}/*.webp'));res=[]
+    files=sorted(glob.glob(f'{SRC}/{kind}/*.webp'));done=[]
     for f in files:
         n=os.path.basename(f)[:-5]
         if ONLY and n not in ONLY: continue
         C,_=rd(f);C=C.copy();orig=C.copy()
+        if fillm.any(): nearfill(C,er&(out>5),fillm);C[fillm]*=.62+.26*np.clip((C[er].mean()-.2)/.45,0,1)
+        if fillm.any(): sm0=cv2.GaussianBlur(C,(0,0),2.6);m0=np.clip(cv2.GaussianBlur(cv2.dilate(fillm.astype(np.uint8),np.ones((5,5))).astype(np.float32),(0,0),1.6),0,1)[...,None];C=C*(1-m0)+sm0*m0
         nearfill(C,er,edge|(skirt&~cloth&(ca>0))|(skirt&~er))          # no grey, blue or white fringe
         W=np.dstack([cv2.remap(C[...,i],Xg,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE) for i in range(3)])
         # puckers out: along the skirt keep only what runs down the cloth, plus its fine weave
@@ -124,8 +137,8 @@ def run(kind):
         from PIL import Image
         im=Image.fromarray(cv2.cvtColor(o,cv2.COLOR_BGRA2RGBA))
         if not flat: im=im.resize((round(w*1240/h),1240),Image.LANCZOS)
-        im.save(p,'WEBP',quality=88,alpha_quality=92,method=6,use_sharp_yuv=True);res.append(n)
-    return kind,len(res),(w,h),int(ymax)
+        im.save(p,'WEBP',quality=88,alpha_quality=92,method=6,use_sharp_yuv=True);done.append(n)
+    return kind,len(done),(w,h),int(ymax)
 if __name__=='__main__':
     with X(2) as e:
         for x in e.map(run,KINDS):print(x)
