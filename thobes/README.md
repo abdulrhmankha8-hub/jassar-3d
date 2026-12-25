@@ -20,7 +20,7 @@ One picture per fabric, same thobe cut and hanger as the rack (461x884, transpar
 | winter_sukoon.webp | سكون | rgb(145, 131, 116) | photo |
 | winter_dahna.webp | الدهناء | rgb(157, 139, 112) | product photo, checked 26 Dec |
 | winter_wahaj.webp | وهج | rgb(204, 185, 154) | product photo, checked 26 Dec |
-| winter_wasmi.webp | الوسمي | rgb(122, 100, 80) | name: light brown |
+| winter_wasmi.webp | الوسمي | rgb(70, 61, 52) | product photo, checked 26 Dec |
 | summer_saqr_white.webp | الصقر أبيض | rgb(215, 215, 212) |  |
 | summer_saqr_cream.webp | الصقر سكري | rgb(220, 217, 206) |  |
 | summer_marina_white.webp | مارينا أبيض | rgb(215, 215, 212) |  |

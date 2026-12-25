@@ -7,8 +7,8 @@ SRC,OUT=sys.argv[1],sys.argv[2];ONLY=sys.argv[3:]
 KINDS=['thobes','models/tall','models/heavy','models/short']
 lin=lambda v:np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4).astype(np.float32)
 srgb=lambda v:np.where(v<=.0031308,v*12.92,1.055*np.clip(v,0,None)**(1/2.4)-.055).astype(np.float32)
-OLD={'atma':[46,46,42],'lail':[32,32,30],'imperial':[44,27,36],'ghasaq':[26,29,43],'saqee':[50,65,98],'royal':[46,49,69],'rathath':[46,78,112],'ghaith':[96,95,94],'layali':[70,60,51],'nufud':[84,68,61],'dahna':[172,154,132],'wahaj':[191,178,149],'turabi':[118,97,87],'ghaym':[126,122,117],'shokolata':[66,53,45]}
-NEW={'ghasaq':[20,26,42],'saqee':[30,43,70],'royal':[36,44,64],'rathath':[38,65,97],'ghaith':[101,101,101],'layali':[64,48,36],'nufud':[73,53,46],'dahna':[157,139,112],'wahaj':[204,185,154],'turabi':[108,88,79],'ghaym':[112,109,104],'shokolata':[62,50,42]}
+OLD={'wasmi':[134,113,92],'atma':[46,46,42],'lail':[32,32,30],'imperial':[44,27,36],'ghasaq':[26,29,43],'saqee':[50,65,98],'royal':[46,49,69],'rathath':[46,78,112],'ghaith':[96,95,94],'layali':[70,60,51],'nufud':[84,68,61],'dahna':[172,154,132],'wahaj':[191,178,149],'turabi':[118,97,87],'ghaym':[126,122,117],'shokolata':[66,53,45]}
+NEW={'wasmi':[70,61,52],'ghasaq':[20,26,42],'saqee':[30,43,70],'royal':[36,44,64],'rathath':[38,65,97],'ghaith':[101,101,101],'layali':[64,48,36],'nufud':[73,53,46],'dahna':[157,139,112],'wahaj':[204,185,154],'turabi':[108,88,79],'ghaym':[112,109,104],'shokolata':[62,50,42]}
 def rd(p):
     a=cv2.imread(p,-1);a=cv2.cvtColor(a,cv2.COLOR_BGRA2RGBA).astype(np.float32)/255;return a[...,:3],a[...,3]
 def ss(x): x=np.clip(x,0,1);return x*x*(3-2*x)
